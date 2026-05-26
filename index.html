@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IRON PULSE FITNESS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <style>
+      :root {
+        --black: #050507;
+        --dark: #0d1018;
+        --glass: rgba(255, 255, 255, 0.08);
+        --line: rgba(255, 255, 255, 0.14);
+        --text: #f8fafc;
+        --muted: #aab2c0;
+        --red: #ff1744;
+        --orange: #ff8a00;
+        --blue: #00d4ff;
+        --green: #20e39c;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        color: var(--text);
+        background:
+          radial-gradient(circle at 12% 18%, rgba(255, 23, 68, 0.32), transparent 24rem),
+          radial-gradient(circle at 88% 12%, rgba(0, 212, 255, 0.26), transparent 24rem),
+          linear-gradient(135deg, #050507, #111521 60%, #050507);
+        font-family: "Inter", Arial, sans-serif;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -3;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        background-size: 4rem 4rem;
+        mask-image: linear-gradient(to bottom, black, transparent 88%);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .loader {
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+        display: grid;
+        place-items: center;
+        background: #050507;
+        transition: opacity 500ms ease, visibility 500ms ease;
+      }
+
+      .loader.hidden {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      .loader::after {
+        content: "";
+        width: 6rem;
+        aspect-ratio: 1;
+        border: 0.45rem solid rgba(255, 255, 255, 0.14);
+        border-top-color: var(--red);
+        border-right-color: var(--blue);
+        border-radius: 50%;
+        box-shadow: 0 0 2rem rgba(255, 23, 68, 0.42);
+        animation: spin 900ms linear infinite;
+      }
+
+      .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1rem clamp(1rem, 5vw, 5rem);
+        background: rgba(5, 5, 7, 0.7);
+        border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(18px);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.7rem;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      .brand i {
+        display: grid;
+        width: 2.8rem;
+        aspect-ratio: 1;
+        place-items: center;
+        background: linear-gradient(135deg, var(--red), var(--orange));
+        border-radius: 50%;
+        box-shadow: 0 0 1.5rem rgba(255, 23, 68, 0.48);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: clamp(0.7rem, 2vw, 1.5rem);
+        color: rgba(248, 250, 252, 0.82);
+        font-size: 0.92rem;
+        font-weight: 800;
+      }
+
+      .nav-links a:hover {
+        color: var(--blue);
+      }
+
+      .menu-toggle {
+        display: none;
+        width: 2.8rem;
+        aspect-ratio: 1;
+        color: var(--text);
+        background: var(--glass);
+        border: 1px solid var(--line);
+        border-radius: 0.7rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.55rem;
+        min-height: 3.15rem;
+        padding: 0.85rem 1.25rem;
+        color: var(--text);
+        background: var(--glass);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        font-weight: 900;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: transform 180ms ease, box-shadow 180ms ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-0.18rem);
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--red), var(--orange));
+        box-shadow: 0 0 1.8rem rgba(255, 23, 68, 0.42);
+      }
+
+      .btn-blue {
+        background: linear-gradient(135deg, #0077ff, var(--blue));
+        box-shadow: 0 0 1.8rem rgba(0, 212, 255, 0.35);
+      }
+
+      .hero {
+        position: relative;
+        min-height: 100svh;
+        display: grid;
+        align-items: center;
+        padding: 8rem clamp(1rem, 5vw, 5rem) 5rem;
+        overflow: hidden;
+        isolation: isolate;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -3;
+        background:
+          linear-gradient(90deg, rgba(5, 5, 7, 0.94), rgba(5, 5, 7, 0.45), rgba(5, 5, 7, 0.8)),
+          url("https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=2200&q=88") center/cover;
+        animation: heroZoom 13s ease-in-out infinite alternate;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: -20%;
+        z-index: -2;
+        background:
+          radial-gradient(circle at 20% 38%, rgba(255, 23, 68, 0.42), transparent 22rem),
+          radial-gradient(circle at 76% 34%, rgba(0, 212, 255, 0.28), transparent 23rem);
+        animation: drift 8s ease-in-out infinite alternate;
+      }
+
+      h1,
+      .section-title {
+        margin: 0;
+        font-family: "Anton", Impact, sans-serif;
+        font-weight: 400;
+        letter-spacing: 0;
+        line-height: 0.92;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        max-width: 10ch;
+        font-size: clamp(4.6rem, 14vw, 12rem);
+        text-shadow: 0 0.45rem 0 rgba(0, 0, 0, 0.35);
+      }
+
+      .kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        margin-bottom: 1rem;
+        color: var(--blue);
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      .hero-subtitle {
+        margin: 1.2rem 0 2rem;
+        font-size: clamp(1.35rem, 3vw, 2.6rem);
+        font-weight: 900;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+        width: min(100%, 44rem);
+        margin-top: 3rem;
+      }
+
+      .stat,
+      .glass,
+      .price-card,
+      .trainer-card,
+      .gallery-card {
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04));
+        border: 1px solid var(--line);
+        border-radius: 1.25rem;
+        box-shadow: 0 1.6rem 4rem rgba(0, 0, 0, 0.24);
+        backdrop-filter: blur(18px);
+      }
+
+      .stat {
+        padding: 1.1rem;
+      }
+
+      .stat strong {
+        display: block;
+        font-family: "Anton", Impact, sans-serif;
+        font-size: clamp(2.2rem, 5vw, 4rem);
+        line-height: 1;
+      }
+
+      .stat span {
+        color: var(--muted);
+        font-size: 0.84rem;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      section {
+        padding: clamp(5rem, 10vw, 8rem) clamp(1rem, 5vw, 5rem);
+      }
+
+      .section-head {
+        width: min(100%, 56rem);
+        margin-bottom: 2.2rem;
+      }
+
+      .section-title {
+        font-size: clamp(3rem, 8vw, 7rem);
+      }
+
+      .section-copy {
+        color: var(--muted);
+        font-size: 1.05rem;
+        font-weight: 600;
+        line-height: 1.8;
+      }
+
+      .about,
+      .bmi,
+      .contact {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(18rem, 1.1fr);
+        gap: clamp(2rem, 6vw, 5rem);
+        align-items: center;
+      }
+
+      .about-image {
+        min-height: 38rem;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 1.6rem;
+      }
+
+      .icon-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+
+      .icon-pill {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        min-height: 5.3rem;
+        padding: 1rem;
+        background: var(--glass);
+        border: 1px solid var(--line);
+        border-radius: 1rem;
+      }
+
+      .icon-pill i {
+        display: grid;
+        width: 3rem;
+        aspect-ratio: 1;
+        place-items: center;
+        background: linear-gradient(135deg, var(--red), var(--blue));
+        border-radius: 0.85rem;
+      }
+
+      .memberships {
+        background:
+          linear-gradient(90deg, rgba(5, 5, 7, 0.95), rgba(5, 5, 7, 0.68)),
+          url("https://images.unsplash.com/photo-1534367507873-d2d7e24c797f?auto=format&fit=crop&w=1800&q=85") center/cover;
+      }
+
+      .pricing-grid,
+      .trainer-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.1rem;
+      }
+
+      .price-card,
+      .trainer-card,
+      .gallery-card {
+        overflow: hidden;
+        transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+      }
+
+      .price-card {
+        padding: 1.5rem;
+      }
+
+      .price-card.featured {
+        border-color: rgba(255, 23, 68, 0.55);
+        box-shadow: 0 0 2.2rem rgba(255, 23, 68, 0.2);
+      }
+
+      .price-card:hover,
+      .trainer-card:hover,
+      .gallery-card:hover {
+        transform: translateY(-0.45rem);
+        border-color: rgba(0, 212, 255, 0.55);
+      }
+
+      .price {
+        margin: 0.8rem 0 1.2rem;
+        font-family: "Anton", Impact, sans-serif;
+        font-size: clamp(3rem, 7vw, 5rem);
+      }
+
+      .price span {
+        color: var(--muted);
+        font-family: "Inter", Arial, sans-serif;
+        font-size: 1rem;
+        font-weight: 900;
+      }
+
+      .plan-list {
+        display: grid;
+        gap: 0.8rem;
+        margin: 0 0 1.4rem;
+        padding: 0;
+        list-style: none;
+        font-weight: 700;
+      }
+
+      .plan-list i {
+        color: var(--green);
+        margin-right: 0.5rem;
+      }
+
+      .bmi {
+        background:
+          radial-gradient(circle at 12% 20%, rgba(0, 212, 255, 0.2), transparent 18rem),
+          #080a0f;
+      }
+
+      .form-box {
+        padding: clamp(1.2rem, 4vw, 2rem);
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      label {
+        display: grid;
+        gap: 0.45rem;
+        color: rgba(248, 250, 252, 0.78);
+        font-size: 0.85rem;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        min-height: 3.15rem;
+        padding: 0.85rem 1rem;
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid var(--line);
+        border-radius: 0.8rem;
+        font: inherit;
+        outline: none;
+      }
+
+      textarea {
+        min-height: 8rem;
+        resize: vertical;
+      }
+
+      .status {
+        margin-top: 1rem;
+        padding: 1rem;
+        color: #eafaff;
+        background: rgba(0, 212, 255, 0.1);
+        border: 1px solid rgba(0, 212, 255, 0.25);
+        border-radius: 0.9rem;
+        font-weight: 800;
+      }
+
+      .trainer-photo {
+        height: 25rem;
+        overflow: hidden;
+      }
+
+      .trainer-card img,
+      .gallery-card img {
+        transition: transform 420ms ease;
+      }
+
+      .trainer-card:hover img,
+      .gallery-card:hover img {
+        transform: scale(1.08);
+      }
+
+      .trainer-body {
+        padding: 1.2rem;
+      }
+
+      .trainer-body h3 {
+        margin: 0 0 0.35rem;
+        font-size: 1.25rem;
+        text-transform: uppercase;
+      }
+
+      .trainer-body span {
+        color: var(--blue);
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      .gallery {
+        background: #080a0f;
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .gallery-card {
+        height: 26rem;
+      }
+
+      .testimonials {
+        background:
+          linear-gradient(90deg, rgba(5, 5, 7, 0.9), rgba(5, 5, 7, 0.66)),
+          url("https://images.unsplash.com/photo-1571388208497-71bedc66e932?auto=format&fit=crop&w=1800&q=85") center/cover;
+      }
+
+      .review {
+        width: min(100%, 54rem);
+        margin: auto;
+        padding: clamp(1.5rem, 5vw, 3rem);
+        text-align: center;
+      }
+
+      .contact-list {
+        display: grid;
+        gap: 1rem;
+        margin: 2rem 0;
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem;
+      }
+
+      .contact-item i {
+        color: var(--orange);
+      }
+
+      .map {
+        display: block;
+        min-height: 12rem;
+        padding: 2rem;
+        background:
+          linear-gradient(135deg, rgba(255, 23, 68, 0.28), rgba(0, 212, 255, 0.18)),
+          var(--glass);
+        border: 1px solid var(--line);
+        border-radius: 1.2rem;
+        font-weight: 900;
+      }
+
+      footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 2rem clamp(1rem, 5vw, 5rem);
+        color: var(--muted);
+        background: #030304;
+        border-top: 1px solid var(--line);
+      }
+
+      .socials {
+        display: flex;
+        gap: 0.7rem;
+      }
+
+      .socials a {
+        display: grid;
+        width: 2.5rem;
+        aspect-ratio: 1;
+        place-items: center;
+        background: var(--glass);
+        border: 1px solid var(--line);
+        border-radius: 50%;
+      }
+
+      .modal {
+        position: fixed;
+        inset: 0;
+        z-index: 300;
+        display: grid;
+        place-items: center;
+        padding: 1rem;
+        background: rgba(5, 5, 7, 0.78);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 220ms ease, visibility 220ms ease;
+      }
+
+      .modal.open {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .modal-card {
+        position: relative;
+        width: min(100%, 34rem);
+        padding: 2rem;
+      }
+
+      .close-modal {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        display: grid;
+        width: 2.4rem;
+        aspect-ratio: 1;
+        place-items: center;
+        color: var(--text);
+        background: var(--glass);
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        cursor: pointer;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(2.2rem);
+        transition: opacity 720ms ease, transform 720ms ease;
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes heroZoom {
+        to {
+          transform: scale(1.06);
+        }
+      }
+
+      @keyframes drift {
+        to {
+          transform: translate3d(2rem, -1rem, 0);
+        }
+      }
+
+      @media (max-width: 980px) {
+        .nav-links {
+          position: absolute;
+          top: 100%;
+          left: 1rem;
+          right: 1rem;
+          display: none;
+          flex-direction: column;
+          padding: 1rem;
+          background: rgba(5, 5, 7, 0.94);
+          border: 1px solid var(--line);
+          border-radius: 1rem;
+        }
+
+        .nav-links.open {
+          display: flex;
+        }
+
+        .menu-toggle {
+          display: grid;
+          place-items: center;
+        }
+
+        .about,
+        .bmi,
+        .contact,
+        .pricing-grid,
+        .trainer-grid,
+        .gallery-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 680px) {
+        h1 {
+          font-size: clamp(4rem, 20vw, 6.2rem);
+        }
+
+        .hero {
+          padding-top: 7.5rem;
+        }
+
+        .hero-stats,
+        .icon-grid,
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+
+        footer {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="loader"></div>
+
+    <header class="navbar">
+      <a class="brand" href="#home"><i class="fa-solid fa-bolt"></i> IRON PULSE FITNESS</a>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#plans">Plans</a>
+        <a href="#bmi">BMI</a>
+        <a href="#trainers">Trainers</a>
+        <a href="#contact">Contact</a>
+        <a href="/admin.html">Admin</a>
+      </nav>
+      <button class="menu-toggle" type="button" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </header>
+
+    <main id="home">
+      <section class="hero">
+        <div class="reveal">
+          <span class="kicker"><i class="fa-solid fa-fire"></i> Premium strength club</span>
+          <h1>BUILD YOUR DREAM BODY</h1>
+          <p class="hero-subtitle">Strength. Discipline. Transformation.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary join-trigger" type="button">Join Now <i class="fa-solid fa-arrow-right"></i></button>
+            <a class="btn btn-blue" href="#contact">Book Free Trial <i class="fa-solid fa-calendar-check"></i></a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><strong><span class="counter" data-target="12">0</span>+</strong><span>Elite Trainers</span></div>
+            <div class="stat"><strong><span class="counter" data-target="900">0</span>+</strong><span>Transformations</span></div>
+            <div class="stat"><strong><span class="counter" data-target="24">0</span>/7</strong><span>Fitness Support</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="about" id="about">
+        <div class="about-image reveal">
+          <img src="https://images.unsplash.com/photo-1571019613914-85f342c6a11e?auto=format&fit=crop&w=1300&q=85" alt="Athletes training" />
+        </div>
+        <div class="reveal">
+          <div class="section-head">
+            <span class="kicker"><i class="fa-solid fa-dumbbell"></i> About the gym</span>
+            <h2 class="section-title">Engineered For Serious Progress</h2>
+          </div>
+          <p class="section-copy">
+            IRON PULSE FITNESS is a premium training center with certified coaches,
+            modern equipment, cardio zone, transformation support, and personal
+            coaching for bodybuilding, weight loss, and athletic performance.
+          </p>
+          <div class="icon-grid">
+            <div class="icon-pill"><i class="fa-solid fa-user-shield"></i><strong>Certified Trainers</strong></div>
+            <div class="icon-pill"><i class="fa-solid fa-person-running"></i><strong>Cardio Zone</strong></div>
+            <div class="icon-pill"><i class="fa-solid fa-apple-whole"></i><strong>Nutrition Support</strong></div>
+            <div class="icon-pill"><i class="fa-solid fa-weight-hanging"></i><strong>Premium Machines</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="memberships" id="plans">
+        <div class="section-head reveal">
+          <span class="kicker"><i class="fa-solid fa-crown"></i> Membership plans</span>
+          <h2 class="section-title">Choose Your Level</h2>
+        </div>
+        <div class="pricing-grid">
+          <article class="price-card reveal">
+            <h3>Basic</h3>
+            <p class="section-copy">Perfect for beginners building consistency.</p>
+            <div class="price">₹1000<span>/mo</span></div>
+            <ul class="plan-list">
+              <li><i class="fa-solid fa-check"></i> Gym floor access</li>
+              <li><i class="fa-solid fa-check"></i> Cardio zone</li>
+              <li><i class="fa-solid fa-check"></i> Starter workout plan</li>
+            </ul>
+            <button class="btn btn-primary join-trigger" type="button">Join Basic</button>
+          </article>
+          <article class="price-card featured reveal">
+            <h3>Pro</h3>
+            <p class="section-copy">Best for visible transformation and coaching.</p>
+            <div class="price">₹1500<span>/mo</span></div>
+            <ul class="plan-list">
+              <li><i class="fa-solid fa-check"></i> Everything in Basic</li>
+              <li><i class="fa-solid fa-check"></i> Diet planning</li>
+              <li><i class="fa-solid fa-check"></i> Weekly trainer review</li>
+            </ul>
+            <button class="btn btn-blue join-trigger" type="button">Join Pro</button>
+          </article>
+          <article class="price-card reveal">
+            <h3>Elite</h3>
+            <p class="section-copy">For athletes who want premium guidance.</p>
+            <div class="price">₹2000<span>/mo</span></div>
+            <ul class="plan-list">
+              <li><i class="fa-solid fa-check"></i> Personal coaching</li>
+              <li><i class="fa-solid fa-check"></i> Body composition tracking</li>
+              <li><i class="fa-solid fa-check"></i> Priority support</li>
+            </ul>
+            <button class="btn btn-primary join-trigger" type="button">Join Elite</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="bmi" id="bmi">
+        <div class="reveal">
+          <span class="kicker"><i class="fa-solid fa-calculator"></i> BMI calculator</span>
+          <h2 class="section-title">Know Your Starting Point</h2>
+          <p class="section-copy">Enter your height and weight for a quick BMI estimate.</p>
+        </div>
+        <form class="form-box glass reveal" id="bmiForm">
+          <div class="form-grid">
+            <label>Height (cm)<input id="height" type="number" min="80" max="250" placeholder="175" required /></label>
+            <label>Weight (kg)<input id="weight" type="number" min="20" max="300" placeholder="72" required /></label>
+          </div>
+          <button class="btn btn-blue" type="submit" style="margin-top: 1rem;">Calculate BMI</button>
+          <div class="status" id="bmiResult">Your BMI result will appear here.</div>
+        </form>
+      </section>
+
+      <section id="trainers">
+        <div class="section-head reveal">
+          <span class="kicker"><i class="fa-solid fa-people-group"></i> Trainers</span>
+          <h2 class="section-title">Meet The Coaches</h2>
+        </div>
+        <div class="trainer-grid">
+          <article class="trainer-card reveal">
+            <div class="trainer-photo"><img src="shashank.jpg" alt="Coach Shashank" /></div>
+            <div class="trainer-body"><h3>Shashank</h3><span>Strength Coach</span><p class="section-copy">Bodybuilding, compound lifts, and muscle gain programming.</p></div>
+          </article>
+          <article class="trainer-card reveal">
+            <div class="trainer-photo"><img src="jayanth.jpg" alt="Coach Jayanth" /></div>
+            <div class="trainer-body"><h3>Jayanth</h3><span>Transformation Coach</span><p class="section-copy">Fat loss, body toning, habit building, and confidence training.</p></div>
+          </article>
+          <article class="trainer-card reveal">
+            <div class="trainer-photo"><img src="vikas.jpg" alt="Coach Vikas" /></div>
+            <div class="trainer-body"><h3>Vikas</h3><span>Athletic Performance</span><p class="section-copy">Crossfit, speed, endurance, mobility, and sports conditioning.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="gallery">
+        <div class="section-head reveal">
+          <span class="kicker"><i class="fa-solid fa-images"></i> Transformation gallery</span>
+          <h2 class="section-title">Real Energy. Real Change.</h2>
+        </div>
+        <div class="gallery-grid">
+          <div class="gallery-card reveal"><img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?auto=format&fit=crop&w=1000&q=85" alt="Crossfit training" /></div>
+          <div class="gallery-card reveal"><img src="https://images.unsplash.com/photo-1554284126-aa88f22d8b74?auto=format&fit=crop&w=1000&q=85" alt="Gym interior" /></div>
+          <div class="gallery-card reveal"><img src="https://images.unsplash.com/photo-1571008887538-b36bb32f4571?auto=format&fit=crop&w=1000&q=85" alt="Treadmill running" /></div>
+        </div>
+      </section>
+
+      <section class="testimonials">
+        <div class="review glass reveal">
+          <span class="kicker"><i class="fa-solid fa-comment-dots"></i> Testimonials</span>
+          <h2 class="section-title">Members Feel The Pulse</h2>
+          <p class="section-copy">
+            "The energy, coaching, and atmosphere made me consistent for the
+            first time. IRON PULSE feels premium and motivating."
+          </p>
+        </div>
+      </section>
+
+      <section class="contact" id="contact">
+        <div class="reveal">
+          <span class="kicker"><i class="fa-solid fa-location-dot"></i> Contact and location</span>
+          <h2 class="section-title">Start Today</h2>
+          <p class="section-copy">Book a free trial, ask about memberships, or visit during opening hours.</p>
+          <div class="contact-list">
+            <div class="contact-item glass"><i class="fa-solid fa-phone"></i><strong>8088929007</strong></div>
+            <div class="contact-item glass"><i class="fa-solid fa-envelope"></i><strong>hello@ironpulsefitness.com</strong></div>
+            <div class="contact-item glass"><i class="fa-solid fa-clock"></i><strong>Opening Hours: 5:30 AM - 10:00 PM</strong></div>
+          </div>
+          <a class="map" href="https://share.google/YGzY09QIFTHL0v999" target="_blank" rel="noopener noreferrer">
+            Open IRON PULSE FITNESS location in Google Maps
+          </a>
+        </div>
+        <form class="form-box glass reveal backend-form" data-endpoint="/api/contact">
+          <div class="form-grid">
+            <label>Name<input type="text" name="name" placeholder="Your name" required /></label>
+            <label>Phone<input type="tel" name="phone" placeholder="8088929007" required /></label>
+            <label>
+              Fitness Goal
+              <select name="fitness-goal" required>
+                <option value="">Select goal</option>
+                <option>Bodybuilding</option>
+                <option>Weight loss</option>
+                <option>Personal training</option>
+                <option>Athletic performance</option>
+              </select>
+            </label>
+            <label>Message<textarea name="message" placeholder="Tell us what you want to achieve"></textarea></label>
+          </div>
+          <button class="btn btn-primary" type="submit" style="margin-top: 1rem;">Send Inquiry</button>
+          <div class="status form-status" hidden></div>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <strong>IRON PULSE FITNESS</strong>
+      <span>Copyright 2026. All rights reserved.</span>
+      <div class="socials">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </footer>
+
+    <div class="modal" id="joinModal">
+      <div class="modal-card glass">
+        <button class="close-modal" type="button" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        <span class="kicker"><i class="fa-solid fa-bolt"></i> Join the movement</span>
+        <h2 class="section-title">Claim Your Plan</h2>
+        <form class="backend-form" data-endpoint="/api/join" style="margin-top: 1rem;">
+          <div class="form-grid" style="grid-template-columns: 1fr;">
+            <label>Full Name<input type="text" name="full-name" placeholder="Your name" required /></label>
+            <label>Phone Number<input type="tel" name="phone" placeholder="8088929007" required /></label>
+            <label>
+              Preferred Plan
+              <select name="preferred-plan" required>
+                <option>Basic</option>
+                <option>Pro</option>
+                <option>Elite</option>
+              </select>
+            </label>
+          </div>
+          <button class="btn btn-primary" type="submit" style="margin-top: 1rem;">Submit Request</button>
+          <div class="status form-status" hidden></div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      const loader = document.querySelector(".loader");
+      const navLinks = document.querySelector(".nav-links");
+      const menuToggle = document.querySelector(".menu-toggle");
+      const joinModal = document.querySelector("#joinModal");
+      const bmiForm = document.querySelector("#bmiForm");
+      const bmiResult = document.querySelector("#bmiResult");
+
+      window.addEventListener("DOMContentLoaded", () => {
+        setTimeout(() => loader.classList.add("hidden"), 650);
+      });
+      window.addEventListener("load", () => loader.classList.add("hidden"));
+      setTimeout(() => loader.classList.add("hidden"), 2500);
+
+      menuToggle.addEventListener("click", () => navLinks.classList.toggle("open"));
+      document.querySelectorAll(".nav-links a").forEach((link) => {
+        link.addEventListener("click", () => navLinks.classList.remove("open"));
+      });
+
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add("visible");
+          });
+        },
+        { threshold: 0.16 }
+      );
+      document.querySelectorAll(".reveal").forEach((item) => revealObserver.observe(item));
+
+      function animateCounter(counter) {
+        const target = Number(counter.dataset.target);
+        const start = performance.now();
+        const duration = 1400;
+
+        function tick(now) {
+          const progress = Math.min(1, (now - start) / duration);
+          counter.textContent = Math.floor((1 - Math.pow(1 - progress, 3)) * target);
+          if (progress < 1) requestAnimationFrame(tick);
+          else counter.textContent = target;
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      const counterObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !entry.target.dataset.done) {
+              entry.target.dataset.done = "true";
+              animateCounter(entry.target);
+            }
+          });
+        },
+        { threshold: 0.6 }
+      );
+      document.querySelectorAll(".counter").forEach((counter) => counterObserver.observe(counter));
+
+      document.querySelectorAll(".join-trigger").forEach((button) => {
+        button.addEventListener("click", () => joinModal.classList.add("open"));
+      });
+      document.querySelector(".close-modal").addEventListener("click", () => joinModal.classList.remove("open"));
+      joinModal.addEventListener("click", (event) => {
+        if (event.target === joinModal) joinModal.classList.remove("open");
+      });
+
+      bmiForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const height = Number(document.querySelector("#height").value) / 100;
+        const weight = Number(document.querySelector("#weight").value);
+        const bmi = weight / (height * height);
+        let category = "Healthy range";
+        if (bmi < 18.5) category = "Underweight";
+        if (bmi >= 25 && bmi < 30) category = "Overweight";
+        if (bmi >= 30) category = "Obesity range";
+        bmiResult.textContent = `Your BMI is ${bmi.toFixed(1)} - ${category}.`;
+      });
+
+      document.querySelectorAll(".backend-form").forEach((form) => {
+        form.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          const status = form.querySelector(".form-status");
+          const button = form.querySelector('button[type="submit"]');
+          const data = Object.fromEntries(new FormData(form).entries());
+
+          status.hidden = false;
+          status.textContent = "Submitting your details...";
+          button.disabled = true;
+          button.style.opacity = "0.65";
+
+          try {
+            const response = await fetch(form.dataset.endpoint, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(data)
+            });
+            const result = await response.json();
+
+            if (!response.ok || !result.ok) {
+              throw new Error(result.error || "Submission failed.");
+            }
+
+            status.textContent = "Thank you. Your details were saved successfully.";
+            form.reset();
+
+            if (form.dataset.endpoint === "/api/join") {
+              setTimeout(() => joinModal.classList.remove("open"), 1200);
+            }
+          } catch (error) {
+            status.textContent = "Could not submit. Start the backend with npm start and try again.";
+          } finally {
+            button.disabled = false;
+            button.style.opacity = "1";
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

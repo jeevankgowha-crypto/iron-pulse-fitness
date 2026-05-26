@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IRON PULSE FITNESS Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        color: #f8fafc;
+        background:
+          radial-gradient(circle at 12% 18%, rgba(255, 23, 68, 0.32), transparent 22rem),
+          radial-gradient(circle at 88% 10%, rgba(0, 212, 255, 0.26), transparent 22rem),
+          linear-gradient(135deg, #050507, #10131b);
+        font-family: "Inter", Arial, sans-serif;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1rem clamp(1rem, 5vw, 4rem);
+        background: rgba(5, 5, 7, 0.76);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(18px);
+      }
+
+      h1,
+      h2 {
+        margin: 0;
+        font-family: "Anton", Impact, sans-serif;
+        font-weight: 400;
+        letter-spacing: 0;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 6vw, 4.8rem);
+      }
+
+      main {
+        padding: clamp(1rem, 5vw, 4rem);
+      }
+
+      .panel,
+      .lead-card {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 1.2rem;
+        box-shadow: 0 1.6rem 4rem rgba(0, 0, 0, 0.25);
+        backdrop-filter: blur(18px);
+      }
+
+      .panel {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        gap: 0.8rem;
+        align-items: end;
+        margin-bottom: 1.2rem;
+        padding: 1rem;
+      }
+
+      label {
+        display: grid;
+        gap: 0.45rem;
+        color: #a9b0bf;
+        font-size: 0.8rem;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      input,
+      select,
+      button {
+        min-height: 3rem;
+        padding: 0.8rem 1rem;
+        color: #f8fafc;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 0.8rem;
+        font: inherit;
+        font-weight: 800;
+      }
+
+      button {
+        cursor: pointer;
+        background: linear-gradient(135deg, #ff1744, #ff8a00);
+      }
+
+      .meta {
+        color: #a9b0bf;
+        font-weight: 700;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+        margin-bottom: 1.2rem;
+      }
+
+      .stat {
+        padding: 1rem;
+      }
+
+      .stat strong {
+        display: block;
+        font-family: "Anton", Impact, sans-serif;
+        font-size: 3rem;
+        line-height: 1;
+      }
+
+      .lead-list {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .lead-card {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 1rem;
+        padding: 1rem;
+      }
+
+      .lead-card h2 {
+        margin-bottom: 0.4rem;
+      }
+
+      .lead-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.8rem;
+        margin-top: 0.8rem;
+      }
+
+      .field {
+        color: #f8fafc;
+      }
+
+      .field span {
+        display: block;
+        color: #a9b0bf;
+        font-size: 0.72rem;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      .empty {
+        padding: 2rem;
+        text-align: center;
+      }
+
+      .delete-btn {
+        align-self: start;
+        background: rgba(255, 23, 68, 0.16);
+        border-color: rgba(255, 23, 68, 0.35);
+      }
+
+      @media (max-width: 860px) {
+        .panel,
+        .stats,
+        .lead-card,
+        .lead-grid {
+          grid-template-columns: 1fr;
+        }
+
+        header {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>Admin Dashboard</h1>
+        <div class="meta">IRON PULSE FITNESS lead manager</div>
+      </div>
+      <a class="meta" href="/">Back to website</a>
+    </header>
+
+    <main>
+      <section class="panel">
+        <label>
+          Admin Password
+          <input id="password" type="password" placeholder="Default: admin123" />
+        </label>
+        <label>
+          Filter
+          <select id="filter">
+            <option value="all">All leads</option>
+            <option value="contact">Contact</option>
+            <option value="join">Join</option>
+          </select>
+        </label>
+        <button id="loadBtn" type="button">Load Leads</button>
+      </section>
+
+      <section class="stats">
+        <div class="panel stat">
+          <span class="meta">Total</span>
+          <strong id="totalCount">0</strong>
+        </div>
+        <div class="panel stat">
+          <span class="meta">Contact</span>
+          <strong id="contactCount">0</strong>
+        </div>
+        <div class="panel stat">
+          <span class="meta">Join</span>
+          <strong id="joinCount">0</strong>
+        </div>
+      </section>
+
+      <section id="status" class="panel empty">Enter password and load leads.</section>
+      <section id="leads" class="lead-list"></section>
+    </main>
+
+    <script>
+      const password = document.querySelector("#password");
+      const filter = document.querySelector("#filter");
+      const loadBtn = document.querySelector("#loadBtn");
+      const leadsEl = document.querySelector("#leads");
+      const statusEl = document.querySelector("#status");
+      const totalCount = document.querySelector("#totalCount");
+      const contactCount = document.querySelector("#contactCount");
+      const joinCount = document.querySelector("#joinCount");
+      let allLeads = [];
+
+      function headers() {
+        return { "x-admin-password": password.value };
+      }
+
+      function escapeHtml(value) {
+        return String(value || "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+      }
+
+      function updateStats(leads) {
+        totalCount.textContent = leads.length;
+        contactCount.textContent = leads.filter((lead) => lead.type === "contact").length;
+        joinCount.textContent = leads.filter((lead) => lead.type === "join").length;
+      }
+
+      function render() {
+        const selected = filter.value;
+        const leads = selected === "all" ? allLeads : allLeads.filter((lead) => lead.type === selected);
+        updateStats(allLeads);
+        leadsEl.innerHTML = "";
+
+        if (leads.length === 0) {
+          statusEl.hidden = false;
+          statusEl.textContent = "No leads found.";
+          return;
+        }
+
+        statusEl.hidden = true;
+        leadsEl.innerHTML = leads
+          .map((lead) => `
+            <article class="lead-card">
+              <div>
+                <h2>${escapeHtml(lead.name || "No name")}</h2>
+                <div class="meta">${escapeHtml(lead.type)} lead - ${new Date(lead.createdAt).toLocaleString()}</div>
+                <div class="lead-grid">
+                  <div class="field"><span>Phone</span>${escapeHtml(lead.phone || "-")}</div>
+                  <div class="field"><span>Goal</span>${escapeHtml(lead.goal || "-")}</div>
+                  <div class="field"><span>Plan</span>${escapeHtml(lead.plan || "-")}</div>
+                  <div class="field"><span>Message</span>${escapeHtml(lead.message || "-")}</div>
+                </div>
+              </div>
+              <button class="delete-btn" type="button" data-id="${lead.id}">Delete</button>
+            </article>
+          `)
+          .join("");
+      }
+
+      async function loadLeads() {
+        statusEl.hidden = false;
+        statusEl.textContent = "Loading leads...";
+
+        const response = await fetch("/api/leads", { headers: headers() });
+        const data = await response.json();
+
+        if (!response.ok) {
+          allLeads = [];
+          render();
+          statusEl.hidden = false;
+          statusEl.textContent = data.error || "Could not load leads.";
+          return;
+        }
+
+        allLeads = data.leads;
+        render();
+      }
+
+      async function deleteLead(id) {
+        if (!confirm("Delete this lead?")) return;
+
+        await fetch(`/api/leads/${encodeURIComponent(id)}`, {
+          method: "DELETE",
+          headers: headers()
+        });
+
+        await loadLeads();
+      }
+
+      loadBtn.addEventListener("click", loadLeads);
+      filter.addEventListener("change", render);
+      leadsEl.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-id]");
+
+        if (button) {
+          deleteLead(button.dataset.id);
+        }
+      });
+    </script>
+  </body>
+</html>
